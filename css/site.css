@@ -78,6 +78,8 @@ h1 { font-size: clamp(2rem, .9rem + 4.6vw, 3.9rem); letter-spacing: .16em; margi
 .title { position: relative; padding: 2.5rem 1.5rem; border-block: 1px solid var(--line); background: var(--soft); text-align: center; }
 .title::after { content: ""; position: absolute; left: 50%; bottom: -.66rem; width: 1.25rem; height: 1.25rem; background: var(--soft); border: solid var(--line); border-width: 0 1px 1px 0; transform: translateX(-50%) rotate(45deg); }
 .title h2 { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); letter-spacing: .08em; }
+.aside { font-family: var(--serif); font-style: italic; }
+.title .aside { margin-top: .9rem; }
 .rule { display: inline-flex; align-items: center; gap: .7rem; margin-top: .5rem; color: #6a6a6a; }
 .rule::before, .rule::after { content: ""; width: 1.25rem; height: 1px; background: var(--dark); }
 .rule .i { width: 1.1rem; height: 1.1rem; }
@@ -113,7 +115,8 @@ h1 { font-size: clamp(2rem, .9rem + 4.6vw, 3.9rem); letter-spacing: .16em; margi
 .personal .alt { font-style: italic; letter-spacing: 0; }
 
 /* CV band and footer */
-.cv { display: grid; place-items: center; min-height: 19rem; aspect-ratio: 3; max-height: 34rem; width: 100%; background: #111 url("../img/diver.webp") 50% 47% / cover; }
+.cv { display: grid; place-content: center; justify-items: center; gap: 1.25rem; min-height: 19rem; aspect-ratio: 3; max-height: 34rem; width: 100%; background: #111 url("../img/diver.webp") 50% 47% / cover; }
+.cv .aside { padding-inline: 1.5rem; color: #fff; font-size: 1.15rem; text-align: center; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 .btn { display: inline-block; padding: .85rem 2rem; border: 3px solid #fff; background: rgba(0, 0, 0, .35); color: #fff; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
 .btn:hover { background: #fff; color: var(--black); }
 .btn:focus-visible, .contact a:focus-visible, .footer a:focus-visible { outline-color: #fff; }
@@ -133,6 +136,24 @@ h1 { font-size: clamp(2rem, .9rem + 4.6vw, 3.9rem); letter-spacing: .16em; margi
 .cookie-link:focus-visible { outline-color: #fff; }
 
 @media (hover: hover) and (min-width: 64rem) { .hero { background-attachment: fixed; } }
+
+/* Two columns: keep the portrait at a human size however tall the text gets */
+@media (min-width: 55.01rem) {
+  .pict img { inset: auto auto 0 calc(50% - 20rem); width: 40rem; height: 40rem; --fade: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent), linear-gradient(to bottom, transparent, #000 30%); -webkit-mask: var(--fade); -webkit-mask-composite: source-in; mask: var(--fade); mask-composite: intersect; }
+}
+@media (min-width: 88rem) {
+  .hello { padding: 3.5rem 4rem; font-size: 1.0625rem; }
+  .hello p { max-width: 42rem; }
+  .contact { padding-inline: 4rem; }
+}
+/* Very wide: name on the left, portrait next to the text */
+@media (min-width: 115rem) {
+  .pict img { inset: auto 3rem 0 auto; width: 38rem; height: 38rem; }
+  .pict::after { content: none; }
+  .caption { right: auto; left: max(2.5rem, calc(50vw - 60rem)); padding: 0 0 3rem; text-align: left; }
+  .cap-name { font-size: 2.4rem; }
+  .cap-sign { font-size: 1.35rem; }
+}
 
 @media (max-width: 55rem) {
   .profile { grid-template-columns: minmax(0, 1fr); }
